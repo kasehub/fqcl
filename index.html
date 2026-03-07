@@ -1193,7 +1193,7 @@ footer p { font-size: 0.875rem; line-height: 1.8; }
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 Forensic Quantum Consultants Limited. All rights reserved.</span>
+        <span>&copy; <span id="year"></span> Forensic Quantum Consultants Limited. All rights reserved.</span>
         <span>
           <a href="#" onclick="return false;">Privacy Policy</a> &nbsp;|&nbsp;
           <a href="#" onclick="return false;">Terms of Service</a>
@@ -1870,11 +1870,16 @@ function closeMobileNav() {
   document.body.style.overflow = '';
 }
 
+//=====footer=========
+const year = new Date().getFullYear();
+document.getElementById("year").textContent = year;
+
 // ========== STICKY HEADER ==========
 window.addEventListener('scroll', function() {
   const h = document.getElementById('site-header');
   h.classList.toggle('scrolled', window.scrollY > 40);
 });
+
 
 // ========== SERVICES SCROLL ==========
 function scrollToService(id) {
